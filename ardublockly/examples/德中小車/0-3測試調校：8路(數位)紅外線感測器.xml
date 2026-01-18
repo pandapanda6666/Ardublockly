@@ -1,0 +1,77 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="34" y="41">
+    <statement name="SETUP_FUNC">
+      <block type="serial_setup" id="*M@jP~||9?qTA+~OKBbW">
+        <field name="SERIAL_ID">Serial</field>
+        <field name="SPEED">9600</field>
+        <next>
+          <block type="block_init_eight_line" id="LB@zz^igs4obkX?:04v["></block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="block_read_eight_line_value" id="VylJ6WDXbn9aXck?-f3W">
+        <next>
+          <block type="serial_print" id="`?)P=s6*+_iSK*f:(d*-">
+            <field name="SERIAL_ID">Serial</field>
+            <field name="NEW_LINE">TRUE</field>
+            <value name="CONTENT">
+              <block type="text_join" id="Ss_b_.Yrs`{f~I6;UGGb">
+                <mutation items="8"></mutation>
+                <value name="ADD0">
+                  <block type="block_eight_value" id="=Dn/qRx5:U!jFh^+yfLM">
+                    <field name="Value_NAME">X1</field>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="block_eight_value" id="p[#`Yw__(oK^eWij,g,Y">
+                    <field name="Value_NAME">X2</field>
+                  </block>
+                </value>
+                <value name="ADD2">
+                  <block type="block_eight_value" id="l;`IsujUU:x_~c*CV2G]">
+                    <field name="Value_NAME">X3</field>
+                  </block>
+                </value>
+                <value name="ADD3">
+                  <block type="block_eight_value" id=":fti3N@K~!o_%*23Re.w">
+                    <field name="Value_NAME">X4</field>
+                  </block>
+                </value>
+                <value name="ADD4">
+                  <block type="block_eight_value" id="bOc@=)B2~K%nL41sTN|H">
+                    <field name="Value_NAME">X5</field>
+                  </block>
+                </value>
+                <value name="ADD5">
+                  <block type="block_eight_value" id="TcgaA)%#y@=+AY^yE5Wi">
+                    <field name="Value_NAME">X6</field>
+                  </block>
+                </value>
+                <value name="ADD6">
+                  <block type="block_eight_value" id="=~B:bwH.0,agz9p]mqrp">
+                    <field name="Value_NAME">X7</field>
+                  </block>
+                </value>
+                <value name="ADD7">
+                  <block type="block_eight_value" id="P[pfKur!!n`[SN7d_5Xq">
+                    <field name="Value_NAME">X8</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="time_delay" id="{13]5J^TAkcDiVx)Z)@H">
+                <value name="DELAY_TIME_MILI">
+                  <block type="math_number" id="0gJ1av_;Vm[C!R;:MD_N">
+                    <field name="NUM">100</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

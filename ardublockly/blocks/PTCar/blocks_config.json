@@ -1,0 +1,58 @@
+{
+    "categoryName": "PTCar",
+    "description": "Build your block yourself.",
+    "languages": ["en", "zh-hant"],
+    "toolboxName": "PTCar",
+    "toolbox": [
+		"<category collapse=\"true\">",
+			"<category name=\"TB6612FNG 馬達擴充板\">",
+				"<block type=\"motor_ywrobot_tb6612fng_left\">",
+					"<field name=\"motor_n\">2</field>",
+					"<field name=\"motor_direction\">0</field>",
+					"<value name=\"motor_speed\">",
+						"<block type=\"math_number\">",
+						"<field name=\"NUM\">255</field>",
+						"</block>",
+					"</value>",
+				"</block>",
+			
+				"<block type=\"motor_ywrobot_tb6612fng_right\">",
+					"<field name=\"motor_n\">1</field>",
+					"<field name=\"motor_direction\">0</field>",
+					"<value name=\"motor_speed\">",
+						"<block type=\"math_number\">",
+						"<field name=\"NUM\">255</field>",
+						"</block>",
+					"</value>",
+				"</block>",
+			"</category>",
+			
+			"<category name=\"VL53L0X I2C 雷射測距感測模組\">",
+				"<block type=\"block_init_vl53l0x\"></block>",
+				"<block type=\"block_vl53l0x\"></block>",
+			"</category>",
+
+			"<category name=\"YFROBOT QTR-5RC 循線模組\">",
+				"<block type=\"block_initqrt_5rc\">",
+					"<field name=\"IR1\">A0</field>",
+					"<field name=\"IR2\">A1</field>",
+					"<field name=\"IR3\">A2</field>",
+					"<field name=\"IR4\">A3</field>",
+					"<field name=\"IR5\">A4</field>",
+					"<field name=\"EN\">2</field>",
+				"</block>",
+				"<block type=\"block_qrt_calibrate\"></block>",
+				"<block type=\"block_qrt_read_save\"></block>",
+				"<block type=\"block_qrt_read\"></block>",
+				"<block type=\"block_qrt_value\"></block>",
+			"</category>",
+			
+			"<category name=\"亞博智能 八路循線模組\">",
+				"<block type=\"block_init_eight_line\"></block>",
+				"<block type=\"block_read_eight_line_value\"></block>",
+				"<block type=\"block_eight_value\"></block>",
+			"</category>",
+			
+		"</category>"
+    ]
+}

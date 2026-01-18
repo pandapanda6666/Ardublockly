@@ -1,0 +1,82 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="variables_declare" id="l{pXR_[^ft6A4(2ue8.C" x="0" y="0">
+    <field name="VAR">AB車傳來的訊息</field>
+    <field name="VARIABLE_TYPE">CHARACTER</field>
+    <field name="CONST">FALSE</field>
+  </block>
+  <block type="variables_declare" id="i[X9wKP4i8VP4C~Zu)wQ" x="0" y="53">
+    <field name="VAR">C區車傳來的訊息</field>
+    <field name="VARIABLE_TYPE">CHARACTER</field>
+    <field name="CONST">FALSE</field>
+  </block>
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="0" y="106">
+    <statement name="SETUP_FUNC">
+      <block type="serial_setup" id="2D4b})arKUoabm:|--G-">
+        <field name="SERIAL_ID">Serial</field>
+        <field name="SPEED">9600</field>
+        <next>
+          <block type="bluetooth" id="i;3IejwxMTpVfHtqQMN]">
+            <field name="RX_PIN">12</field>
+            <field name="TX_PIN">11</field>
+            <field name="BAUDRATE">115200</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="bluetooth_print" id="Z+r/SoYJQz-*t1At_ia)">
+        <field name="NEW_LINE">TRUE</field>
+        <value name="CONTENT">
+          <block type="text" id="lM6@/~Kd~]]),-LvzLoO">
+            <field name="TEXT">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="controls_if" id="7!Rv[TlW9%2CR%{PeV-_">
+            <value name="IF0">
+              <block type="logic_compare" id="EK,S=,pVv:vm9P^vBhHB">
+                <field name="OP">NEQ</field>
+                <value name="A">
+                  <block type="bluetooth_available" id="(vd}nZ).5:tl)roh=;!H"></block>
+                </value>
+                <value name="B">
+                  <block type="logic_boolean" id="OLa3o[(D39TJmh5e9J(i">
+                    <field name="BOOL">FALSE</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id=";92sW+nEmujiQT;RYe.z">
+                <field name="VAR">AB車傳來的訊息</field>
+                <value name="VALUE">
+                  <block type="bluetooth_read" id="@HSHt]TXh_#v}W]~hcy5"></block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="serial_print" id="=HCyyBnxVm15+Ie6k`]l">
+                <field name="SERIAL_ID">Serial</field>
+                <field name="NEW_LINE">TRUE</field>
+                <value name="CONTENT">
+                  <block type="variables_get" id="ufsM:qWokh{94*.5H8?k">
+                    <field name="VAR">AB車傳來的訊息</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="time_delay" id="Y9cW^cV_N(58zl@:oe{U">
+                    <value name="DELAY_TIME_MILI">
+                      <block type="math_number" id="U[Lkg_{RurUDWf+MWe(9">
+                        <field name="NUM">100</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

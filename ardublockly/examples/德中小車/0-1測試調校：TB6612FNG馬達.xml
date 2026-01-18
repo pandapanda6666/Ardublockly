@@ -1,0 +1,35 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="0" y="0">
+    <statement name="SETUP_FUNC">
+      <block type="time_delay" id="t+)q:_m80;~g%6k4_?:r">
+        <value name="DELAY_TIME_MILI">
+          <block type="math_number" id="%C9Kz~3oz^#F!gwU1P_N">
+            <field name="NUM">100</field>
+          </block>
+        </value>
+        <next>
+          <block type="motor_ywrobot_tb6612fng_left" id="d1dj4f@-?Fp:Xf-0^[bq">
+            <field name="motor_n">1</field>
+            <field name="motor_direction">0</field>
+            <value name="motor_speed">
+              <block type="math_number" id="o6Sig4e,Fy`)f=4C2Xc)">
+                <field name="NUM">150</field>
+              </block>
+            </value>
+            <next>
+              <block type="motor_ywrobot_tb6612fng_right" id="@]6Z,cRx}UYU/WnH2U#E">
+                <field name="motor_n">2</field>
+                <field name="motor_direction">0</field>
+                <value name="motor_speed">
+                  <block type="math_number" id="af8Qri=B8K[x5%d1EUbN">
+                    <field name="NUM">150</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

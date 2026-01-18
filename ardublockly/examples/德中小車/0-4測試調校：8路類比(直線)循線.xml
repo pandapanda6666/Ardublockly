@@ -1,0 +1,988 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="variables_init" id="|s|Pm17P-ed9#/Znx*RQ" x="0" y="0">
+    <field name="VAR">黑線</field>
+    <field name="VARIABLE_TYPE">BYTE</field>
+    <field name="CONST">TRUE</field>
+    <value name="VALUE">
+      <block type="math_number" id=")Vinyo..d*?nv){,t1hg">
+        <field name="NUM">1</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="s%hA;!OA8h{|xxin(;0," x="0" y="64">
+    <field name="VAR">白線</field>
+    <field name="VARIABLE_TYPE">BYTE</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="math_number" id="j~F[g6EgRo=iUStxefd=">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="WSgEvzCB2yDspIHsyoqM" x="0" y="128">
+    <field name="VAR">黑線位置</field>
+    <field name="VARIABLE_TYPE">STRING</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="text" id="7?lS6|}cqwe`zVxHxLWj">
+        <field name="TEXT">00000000</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="(DOA6jc0#%Jy]aRhY:BF" x="0" y="192">
+    <field name="VAR">左輪初始速度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">TRUE</field>
+    <value name="VALUE">
+      <block type="math_number" id="QC+S+Z~v2zSe(A%Wk{=x">
+        <field name="NUM">180</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="v@6Y`kept;@iv]wLj.y]" x="0" y="256">
+    <field name="VAR">右輪初始速度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">TRUE</field>
+    <value name="VALUE">
+      <block type="math_number" id=";b{?gqtG_zI16x}0dpQE">
+        <field name="NUM">180</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="d#LZO?m3;Q@QW-#6w_2l" x="0" y="320">
+    <field name="VAR">左輪速度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="variables_get" id="d^v/@@CXaxo/dpa;yshg">
+        <field name="VAR">左輪初始速度</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="5QWeJwEQ0{,?s#EmqAGa" x="0" y="384">
+    <field name="VAR">右輪速度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="variables_get" id="4%F8u)Ihshe:/!Mp+9o!">
+        <field name="VAR">右輪初始速度</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id=",p,FrQJ?J/cja*vqGC[1" x="0" y="448">
+    <field name="VAR">比例調整係數 Kp</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">TRUE</field>
+    <value name="VALUE">
+      <block type="math_number" id="WPQU@^KY23DhBP]cJfo}">
+        <field name="NUM">20</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="B4OhOct4#d3~el;:6rHZ" x="0" y="512">
+    <field name="VAR">微分控制係數 Kd</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">TRUE</field>
+    <value name="VALUE">
+      <block type="math_number" id="~T]UJMm1G;-mZ9Q.;eM]">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="v^a,ty[Kv7g)2H)n/~D7" x="0" y="576">
+    <field name="VAR">轉向值(PD 值)</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="math_number" id="i0z`v[Mh5rAkRI.O]TgV">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="9|k)pBC|L??!2oZM`hPl" x="0" y="640">
+    <field name="VAR">原本的偏差程度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="math_number" id="uO,4v)1{OWVkhFjZ]*]u">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="variables_init" id="bd3M)fUCMUDdJ.2}8._." x="0" y="704">
+    <field name="VAR">新的偏差程度</field>
+    <field name="VARIABLE_TYPE">NUMBER</field>
+    <field name="CONST">FALSE</field>
+    <value name="VALUE">
+      <block type="math_number" id="D8FmR5(iWtiZ6=p=C11[">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="0" y="768">
+    <statement name="SETUP_FUNC">
+      <block type="time_delay" id="eXP8,NqS*-rUsZPsD)}8">
+        <value name="DELAY_TIME_MILI">
+          <block type="math_number" id="0Lp}+wEUP/[@X1;.fFVs">
+            <field name="NUM">200</field>
+          </block>
+        </value>
+        <next>
+          <block type="block_init_eight_line" id="/!FYhC=5i``IA}1%Ix(-">
+            <next>
+              <block type="servo_attach" id="oFEDB_Xw.Uoc7-U5p[8!">
+                <field name="SERVO_NAME">夾爪馬達</field>
+                <field name="SERVO_PIN">9</field>
+                <next>
+                  <block type="servo_attach" id="|v`sqv3p.+k1Dt8]{+Pc">
+                    <field name="SERVO_NAME">手臂馬達</field>
+                    <field name="SERVO_PIN">10</field>
+                    <next>
+                      <block type="servo_write" id="H%5F5}F+9ou09,mgs_S%">
+                        <field name="SERVO_NAME">夾爪馬達</field>
+                        <value name="SERVO_ANGLE">
+                          <block type="math_number" id="QPV;*`x]/JvD2fI/FfV.">
+                            <field name="NUM">135</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="servo_write" id="#RqmnWa4M_AX6uNGz1v*">
+                            <field name="SERVO_NAME">手臂馬達</field>
+                            <value name="SERVO_ANGLE">
+                              <block type="math_number" id="9(`z8E}^jy[Tx6O-v4Ct">
+                                <field name="NUM">150</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="procedures_callnoreturn" id="6D@^@gP1_g2bbjV)Q0hF">
+                                <mutation name="小車(傳統)循線前進，遇到黑線後..."></mutation>
+                                <next>
+                                  <block type="procedures_callnoreturn" id="Y`tdKl;tF~L{;JVwhTeF">
+                                    <mutation name="小車停止"></mutation>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="@70hvG3z!;SmB-I^E-`~" x="0" y="1122">
+    <field name="NAME">小車(傳統)循線前進</field>
+    <comment pinned="false" h="80" w="160">描述此函數...</comment>
+    <statement name="STACK">
+      <block type="block_read_eight_line_value" id="!5qEm]Jr3S{]oRFe#UC~">
+        <next>
+          <block type="variables_set" id="_b{:oYZ0MM,}A_=I4^f4">
+            <field name="VAR">黑線位置</field>
+            <value name="VALUE">
+              <block type="text_join" id="zLJ(2Dj0#[G0TrMdWgp{">
+                <mutation items="8"></mutation>
+                <value name="ADD0">
+                  <block type="block_eight_value" id="t}M/`0ilU-Xl3!du=9f3">
+                    <field name="Value_NAME">X1</field>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="block_eight_value" id="=EKnR}y_NAv`arfJcq.L">
+                    <field name="Value_NAME">X2</field>
+                  </block>
+                </value>
+                <value name="ADD2">
+                  <block type="block_eight_value" id="Tvm3|pcZWv+b`[/=/H)/">
+                    <field name="Value_NAME">X3</field>
+                  </block>
+                </value>
+                <value name="ADD3">
+                  <block type="block_eight_value" id="usjjlAx)[kb3Ms-6KJu[">
+                    <field name="Value_NAME">X4</field>
+                  </block>
+                </value>
+                <value name="ADD4">
+                  <block type="block_eight_value" id="XC@A|n!nbJ5Q;`8+[F`F">
+                    <field name="Value_NAME">X5</field>
+                  </block>
+                </value>
+                <value name="ADD5">
+                  <block type="block_eight_value" id="dYs{`ss@bmvPFt4h3f|R">
+                    <field name="Value_NAME">X6</field>
+                  </block>
+                </value>
+                <value name="ADD6">
+                  <block type="block_eight_value" id="K`fpr+q#4Jg4=44U?68a">
+                    <field name="Value_NAME">X7</field>
+                  </block>
+                </value>
+                <value name="ADD7">
+                  <block type="block_eight_value" id="Z#k`2nwuBpAvcgaKIuG5">
+                    <field name="Value_NAME">X8</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="PYBprYb^{_9c?6*wx:sZ">
+                <mutation elseif="10"></mutation>
+                <value name="IF0">
+                  <block type="logic_compare" id="uIS)Bg102bboU(wCP)N%">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="Lkj9zq;xC]{52)!R}^bQ">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="xw~]{wys9TkFjNvVlz7b">
+                        <field name="TEXT">01000000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="motor_ywrobot_tb6612fng_left" id="3#RT5{J(bl7VUb@u4E_0">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="+Ve+T}X{mV9ts*8HG]jI">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="7|Oi2q/c+U:QD5s,8#]_">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="_bp[ftU9,6FzCm=ZY3?m">
+                            <field name="NUM">0.45</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="HFF7ciLFFx`ojB3^P2C0">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="{j;{Rw{=y4y/IGRAnk`|">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="{vMe)1kv5htxRF-Qz2kR">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="Ed{y/6VXkZ*g/!0+j7X+">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF1">
+                  <block type="logic_compare" id="WaxIV/N@oziL#TNb#YXM">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="g^9v3jF#1{l~3YIY@7s,">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id=";ERp{%zsweKP{kcuC?Qg">
+                        <field name="TEXT">01100000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO1">
+                  <block type="motor_ywrobot_tb6612fng_left" id="PIjekDe%sA6`_*;G-I|w">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="`ZBM45*GC+~Q6NfZL0lh">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="|*e^dUw=F}w|a}oD4^K7">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="Gy1JS@Po75A//_qo6B@A">
+                            <field name="NUM">0.55</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="v}Uinj?J36zx.*CQK(]e">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="iB~hq@z_Au9NR-uOE5kp">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="+c2J#47;=RNi;mZyZA8k">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="wgeOtg[B4xJ8w];1Q39e">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF2">
+                  <block type="logic_compare" id="{Jzx`vNTh*``:Gwgj)-D">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="`UO,[#f:BV3{@xR=Fj(;">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="=mNPHsbCRBO1Yy8S(~?w">
+                        <field name="TEXT">00100000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO2">
+                  <block type="motor_ywrobot_tb6612fng_left" id="3}:738zW:G}s}8dXKf;]">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="XKqW5JR));Bs0]l6aWD9">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="#k`{?r5a)^@nYc),|U0!">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="l0b_ELpeB[l_6lTFe6SR">
+                            <field name="NUM">0.65</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="eveFEc?XVtSJ{Fg|-SjO">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="[DnS^-%dWZ[nw=iKUcbi">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="(`/K=NdZ;GyRtG{e`NP.">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="*cZ#.LATkBZV0w?!A(x]">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF3">
+                  <block type="logic_compare" id="=+gjc#[@:0EPcJaB-%^s">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="~)R9l)46A!rADIH#g@4,">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="MxicFif{Uu-sbs+x|Ks;">
+                        <field name="TEXT">00110000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO3">
+                  <block type="motor_ywrobot_tb6612fng_left" id="l54JH)`2olHI|h(X%)8k">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="5%zoBIAX5j20xI!MmpW-">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="5V{aVt[-f/O9,g0udMa/">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="b+rD3B)GUeQv4)caqF4x">
+                            <field name="NUM">0.75</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="i|[#sbSDvFp*8ct8udbs">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="W+A3~RYBW-UyfwL:W*y4">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="tvNOc+;;UfQ4.*3g`ydF">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="u;}z}YY;Is[mG5,:46*F">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF4">
+                  <block type="logic_compare" id="zIJ;H@[/]*Kep/Zq6GXC">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="6+G:6,G0[5UEMEbq)Xb~">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="|0NwHWE{Tu)O+qbDSrW@">
+                        <field name="TEXT">00010000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO4">
+                  <block type="motor_ywrobot_tb6612fng_left" id="S%mXO[|lN5W|wfJIxa;E">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="AM{UoCLC_?/4^.ki4LfB">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="fO6n!AwtdF45,V0|DuYP">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="YsX/NwRIn)nxS.jlwoi/">
+                            <field name="NUM">0.85</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="k`pSL9|JDs]!9VA9hKh/">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="G**FMOkmM+ZZC7k83%I,">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="(B8RM|c@*!6DF;yj,~3Z">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="6JpuGYs4:Q9:7tts}==w">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF5">
+                  <block type="logic_compare" id="TjbAuaiuHMxn-4[3W1,c">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="29S]EjW%=Y0xY|J^O@ya">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="!ybbquC,[,fmeRv_v.2H">
+                        <field name="TEXT">00011000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO5">
+                  <block type="motor_ywrobot_tb6612fng_left" id="c4m|Y-XdVZ%ZKo~|V|v,">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="XTkl~IBf18l0{1XqJ0Fc">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="Sf1sc#xjf!{fwtoo0Igx">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="8z0F4f|LsQ|w:Y!(.=VJ">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="XIk3gR/:gmsWh~GK:Qk~">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="x8~|opEjH1+e@y20vWgB">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="7x*x,y33GFoBnR(J{.cK">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="C0TC_{AQ{kALas+d;b.#">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF6">
+                  <block type="logic_compare" id="e`/OI8?l,gUK@E;UG=*m">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="6MSenR}5d-]i0M+`.{s9">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="C5^=@oO?91I#rU1]C@WE">
+                        <field name="TEXT">00001000</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO6">
+                  <block type="motor_ywrobot_tb6612fng_left" id="g|83Q1TLce#WM9FkiY4#">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="HzEN:5dKve.d)HmP7;06">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="BJm6OY7awkt4r?r5j00s">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="=L=n##Lj.r9!l0^LQMnF">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="Q;acBNy,1bzORi2rHGUY">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="ThV^=@(xB+mY+.eS;n1R">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="uHx7)ZR_rh)m|eBoJpwb">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="[^u{[*27i9qSk7:Mnc*]">
+                                <field name="NUM">0.85</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF7">
+                  <block type="logic_compare" id="SVB2]9nF+{j6uSA0vsQK">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="kh|Qfny|M_+^9(}7-;+(">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="0`f!vHPpUu[|,G(t,pfl">
+                        <field name="TEXT">00001100</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO7">
+                  <block type="motor_ywrobot_tb6612fng_left" id="wO~aM_;AjR#zIoS(z1I[">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="/(2(CG~3PnM!o%Za3Z{D">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="?ra%G7bP5Bi!2B]nw_*d">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="3oi#FQPJ5M%B@U7cQ{Z3">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="s4-P^,M^]%WMBFyTDaGW">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="ECw`pQ3/W(lbwGse~jd6">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="ZNSI9G}aI-:V*sQe^K+~">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="9g[=%yu@W5^}X|K-3K4J">
+                                <field name="NUM">0.75</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF8">
+                  <block type="logic_compare" id="z@kyYT/;8o:oowpdE~Oa">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id=".odIW_:`0*4lH*5jIg@3">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="dZ}Laf4dixhgr@ba,51~">
+                        <field name="TEXT">00000100</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO8">
+                  <block type="motor_ywrobot_tb6612fng_left" id="x1dNOg]3CIY7~H+=!!S/">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="ogjlPN}d)g7{@B[A5OA4">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="*lL6ic/8G-l3c`3PK(.6">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="Kiwaeh,uF-7G]_iF%Zi5">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="B:~:A4;4,^oBBpqHh/Ll">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="4SJdCSFG0;r`wp[m)zP=">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="|,JXny%[vNj4`VZmN%ze">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="}p;=83Y.N)7W0j)WKyi_">
+                                <field name="NUM">0.65</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF9">
+                  <block type="logic_compare" id=",RzKC.5=5%d:Auq0i}VN">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="KQ0UX]F+wlxd7=4xm|5v">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="#?%A+pNJx{cS^Z53qVND">
+                        <field name="TEXT">00000110</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO9">
+                  <block type="motor_ywrobot_tb6612fng_left" id="x*TpNm!`/=^YR)K9@g{n">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="Ci)we,aGC(Fk:5Z}Wwj/">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="N;zt.SY7i,%HeULthb|~">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="vyd`o:sm)RpuVtoMKs#{">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="Xod+j^=dgpC0W:Kopa^j">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="qB!)n.*lo{(.h0`1YX}W">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="wGZU`M^S/4KY*+Cv{?#{">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="W*5IMYF%gJ/BJ78^SG:]">
+                                <field name="NUM">0.55</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <value name="IF10">
+                  <block type="logic_compare" id="|%BQ^rC7(^Ie+ez^cCI2">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="p3-Q|tx,rfrdf=UbCfas">
+                        <field name="VAR">黑線位置</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="wg|)kgxPo@)oV{hA!m{7">
+                        <field name="TEXT">00000010</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO10">
+                  <block type="motor_ywrobot_tb6612fng_left" id="^|_Tjq]hH@a#UUjh,(gR">
+                    <field name="motor_n">1</field>
+                    <field name="motor_direction">0</field>
+                    <value name="motor_speed">
+                      <block type="math_arithmetic" id="{-U(ciOTg8toGS@4CllP">
+                        <field name="OP">MULTIPLY</field>
+                        <value name="A">
+                          <block type="variables_get" id="5h;JhNZh6pYc@tG9]^#A">
+                            <field name="VAR">左輪初始速度</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="JOPUIZY/-;?OL1R0NzZn">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="motor_ywrobot_tb6612fng_right" id="{t1=2ljF/9d8ZJLX}p0B">
+                        <field name="motor_n">2</field>
+                        <field name="motor_direction">0</field>
+                        <value name="motor_speed">
+                          <block type="math_arithmetic" id="P+@)I6CW@m,`VP{])YN]">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <block type="variables_get" id="IfJPWp34XB3#@`UVTPq%">
+                                <field name="VAR">右輪初始速度</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="9Z)`18M`:dKRb7{EPk(!">
+                                <field name="NUM">0.45</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id=")htv[)(a;;o3?Bg0y3,|" x="0" y="2927">
+    <field name="NAME">小車(傳統)循線前進，遇到黑線後...</field>
+    <comment pinned="false" h="80" w="160">描述此函數...</comment>
+    <statement name="STACK">
+      <block type="controls_whileUntil" id="zzYG(HC@NtLnn82]E}qj">
+        <field name="MODE">UNTIL</field>
+        <value name="BOOL">
+          <block type="logic_operation" id="b)_K,6##sQmb+A9a2wGE">
+            <field name="OP">AND</field>
+            <value name="A">
+              <block type="logic_compare" id="y_8R7Be)?4Cx!GLQT5@/">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="block_eight_value" id="4Jxjj;t6@e0^*UTI]-Nt">
+                    <field name="Value_NAME">X3</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="}~;v!%CL!a2hKp9.i%hg">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="logic_compare" id="Cl6A,Y4z.ZT`o/UI)1D^">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="block_eight_value" id="razhQi3I.g#Fw]gl:2`9">
+                    <field name="Value_NAME">X6</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="Gk[_K@w.PDB*:Z/8vYzg">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO">
+          <block type="procedures_callnoreturn" id="R!A@-m6le6pj[6;OgibR">
+            <mutation name="小車(傳統)循線前進"></mutation>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="1`69wi@A{J*hOzybast6" x="0" y="3079">
+    <field name="NAME">小車停止</field>
+    <comment pinned="false" h="80" w="160">描述此函數...</comment>
+    <statement name="STACK">
+      <block type="motor_ywrobot_tb6612fng_left" id="y{9vMRVxLD`o_RpLyoA`">
+        <field name="motor_n">1</field>
+        <field name="motor_direction">2</field>
+        <value name="motor_speed">
+          <block type="math_number" id="aJG*c~#ndD6MfJS+7#xl">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="motor_ywrobot_tb6612fng_right" id="F,[-jWz==BLX0OXW+JtW">
+            <field name="motor_n">2</field>
+            <field name="motor_direction">2</field>
+            <value name="motor_speed">
+              <block type="math_number" id="uQ!{89t_l1ieiDN#1]uA">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="_?w/21vpcFRA,.cshTPj" x="0" y="3219">
+    <field name="NAME">小車直線前進</field>
+    <comment pinned="false" h="80" w="160">描述此函數...</comment>
+    <statement name="STACK">
+      <block type="motor_ywrobot_tb6612fng_left" id="9*)Vc5(%T8tf4cs5JW3V">
+        <field name="motor_n">1</field>
+        <field name="motor_direction">0</field>
+        <value name="motor_speed">
+          <block type="variables_get" id="tA.!9NWWP`1ydZyx)cRG">
+            <field name="VAR">左輪初始速度</field>
+          </block>
+        </value>
+        <next>
+          <block type="motor_ywrobot_tb6612fng_right" id="*n}-^K5{F!|r(^Biv2Ba">
+            <field name="motor_n">2</field>
+            <field name="motor_direction">0</field>
+            <value name="motor_speed">
+              <block type="variables_get" id="_(Gz-gB5q-pXdC%jb._Z">
+                <field name="VAR">右輪初始速度</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="PKwGK@dDxZ@U6ti?|JLK" x="0" y="3359">
+    <field name="NAME">小車直線前進0.2秒</field>
+    <comment pinned="false" h="80" w="160">描述此函數...</comment>
+    <statement name="STACK">
+      <block type="controls_time_loop" id="k~r2ls3VRm!59077K{Wi">
+        <value name="LOOP_SEC">
+          <block type="math_number" id="`p)s70i6ETCP3rF%[j3P">
+            <field name="NUM">0.2</field>
+          </block>
+        </value>
+        <statement name="DO">
+          <block type="procedures_callnoreturn" id="=Rvx@@aufIgQx7M3YZ-O">
+            <mutation name="小車直線前進"></mutation>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

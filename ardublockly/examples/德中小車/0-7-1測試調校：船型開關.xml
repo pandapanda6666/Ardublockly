@@ -1,0 +1,57 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="34" y="41">
+    <statement name="SETUP_FUNC">
+      <block type="serial_setup" id="BI.O(!4dj[`O3R~%c-`N">
+        <field name="SERIAL_ID">Serial</field>
+        <field name="SPEED">9600</field>
+        <next>
+          <block type="io_input_pullup" id="kR9FS!=/I|!a,FGkQmf;">
+            <field name="PIN">2</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="controls_if" id="sEQLDR]t[esj0YSHr[9]">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="Om}+o:clp=746_P@W~jl">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="io_digitalread" id="17a?Wt2s2(N;PV971M)v">
+                <field name="PIN">2</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="io_highlow" id="-/ERn6e5jFDJQl0/qWV#">
+                <field name="STATE">HIGH</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="serial_print" id="MqiH]%ktS,6NW.]k1aZk">
+            <field name="SERIAL_ID">Serial</field>
+            <field name="NEW_LINE">TRUE</field>
+            <value name="CONTENT">
+              <block type="text" id="d2Fbw*E[szavPqkB,]yr">
+                <field name="TEXT">目前開關沒有被按下</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="serial_print" id="DDjTe~lIW#qx~j`8vXwT">
+            <field name="SERIAL_ID">Serial</field>
+            <field name="NEW_LINE">TRUE</field>
+            <value name="CONTENT">
+              <block type="text" id="=AA_xYf*7a(#BujL,UB/">
+                <field name="TEXT">目前開關已經被按下</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

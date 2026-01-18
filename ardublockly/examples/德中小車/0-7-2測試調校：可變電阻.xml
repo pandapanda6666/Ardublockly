@@ -1,0 +1,54 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="34" y="41">
+    <statement name="SETUP_FUNC">
+      <block type="serial_setup" id="BI.O(!4dj[`O3R~%c-`N">
+        <field name="SERIAL_ID">Serial</field>
+        <field name="SPEED">9600</field>
+      </block>
+    </statement>
+    <statement name="LOOP_FUNC">
+      <block type="serial_print" id="uNYgmX8C@@6C@(fpJY|F">
+        <field name="SERIAL_ID">Serial</field>
+        <field name="NEW_LINE">TRUE</field>
+        <value name="CONTENT">
+          <block type="math_any_map" id="{#Oua:{(#bRifTHf42_S">
+            <value name="NUM">
+              <block type="io_analogread" id="1HcTT~oG]!HLhe]n[p{R">
+                <field name="PIN">A0</field>
+              </block>
+            </value>
+            <value name="SMIN">
+              <block type="math_number" id="o`)H_Mhw.)u-yGnE0@^C">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <value name="SMAX">
+              <block type="math_number" id="Uri#?b`q.O``8vi1KSdR">
+                <field name="NUM">1024</field>
+              </block>
+            </value>
+            <value name="DMIN">
+              <block type="math_number" id="A!maWS/zFwvd%ahnN8%H">
+                <field name="NUM">1</field>
+              </block>
+            </value>
+            <value name="DMAX">
+              <block type="math_number" id="w06NwUnLE{s_dLzt7.Sz">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="time_delay" id="t+)q:_m80;~g%6k4_?:r">
+            <value name="DELAY_TIME_MILI">
+              <block type="math_number" id="%C9Kz~3oz^#F!gwU1P_N">
+                <field name="NUM">100</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

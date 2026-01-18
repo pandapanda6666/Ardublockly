@@ -1,0 +1,36 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="arduino_functions" id="CJ4eZ!%/1G2(XSbLBOh7" deletable="false" x="155" y="28">
+    <statement name="SETUP_FUNC">
+      <block type="servo_attach" id="oFEDB_Xw.Uoc7-U5p[8!">
+        <field name="SERVO_NAME">夾爪馬達</field>
+        <field name="SERVO_PIN">9</field>
+        <next>
+          <block type="servo_attach" id="|v`sqv3p.+k1Dt8]{+Pc">
+            <field name="SERVO_NAME">手臂馬達</field>
+            <field name="SERVO_PIN">10</field>
+            <next>
+              <block type="servo_write" id="H%5F5}F+9ou09,mgs_S%">
+                <field name="SERVO_NAME">夾爪馬達</field>
+                <value name="SERVO_ANGLE">
+                  <block type="math_number" id="QPV;*`x]/JvD2fI/FfV.">
+                    <field name="NUM">90</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="servo_write" id="#RqmnWa4M_AX6uNGz1v*">
+                    <field name="SERVO_NAME">手臂馬達</field>
+                    <value name="SERVO_ANGLE">
+                      <block type="math_number" id="9(`z8E}^jy[Tx6O-v4Ct">
+                        <field name="NUM">160</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

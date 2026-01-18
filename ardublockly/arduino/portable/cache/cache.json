@@ -1,0 +1,29 @@
+{
+  "files" : [ {
+    "remoteURL" : "https://downloads.arduino.cc/libraries/library_index.json.gz",
+    "localPath" : "D:\\ardublockly_20240517_1004_05\\ardublockly\\arduino\\portable\\cache\\downloads.arduino.cc\\libraries\\library_index.json.gz",
+    "eTag" : "1e84f3a47f71c62fca5c5f682e9582bc",
+    "md5" : "MD5:1e84f3a47f71c62fca5c5f682e9582bc",
+    "createdAt" : "2024-11-10T21:48:52.935",
+    "cacheControl" : {
+      "maxAge" : -1,
+      "mustRevalidate" : false,
+      "noCache" : false,
+      "noStore" : false
+    },
+    "expires" : "2024-11-10T21:48:51.935"
+  }, {
+    "remoteURL" : "https://downloads.arduino.cc/libraries/library_index.json.sig",
+    "localPath" : "D:\\ardublockly_20240517_1004_05\\ardublockly\\arduino\\portable\\cache\\downloads.arduino.cc\\libraries\\library_index.json.sig",
+    "eTag" : "42888335d9f56ef15b421e70e411562f",
+    "md5" : "MD5:42888335d9f56ef15b421e70e411562f",
+    "createdAt" : "2024-11-10T21:48:53.713",
+    "cacheControl" : {
+      "maxAge" : -1,
+      "mustRevalidate" : false,
+      "noCache" : false,
+      "noStore" : false
+    },
+    "expires" : "2024-11-10T21:48:52.713"
+  } ]
+}
